@@ -105,7 +105,7 @@ export class PolynomialRegression extends BaseRegression {
 
     let fn = '';
     let str = '';
-    for (let k = 0; k < this.coefficients.length; k++) {
+    for (let k = this.coefficients.length - 1; k >= 0; k--) {
       str = '';
       const coefficient = this.coefficients[k] ?? 0;
       const power = this.powers[k] ?? 0;
@@ -120,19 +120,14 @@ export class PolynomialRegression extends BaseRegression {
           }x${sup}${power}${closeSup}`;
         }
 
-        if (coefficient > 0 && k !== this.coefficients.length - 1) {
-          str = ` + ${str}`;
-        } else if (k !== this.coefficients.length - 1) {
-          str = ` ${str}`;
+        if (fn) {
+          fn += coefficient > 0 ? ' + ' : ' ';
         }
+        fn += str;
       }
-      fn = str + fn;
-    }
-    if (fn.startsWith('+')) {
-      fn = fn.slice(1);
     }
 
-    return `f(x) = ${fn}`;
+    return `f(x) = ${fn || '0'}`;
   }
 
   static load(json: ReturnType<PolynomialRegression['toJSON']>) {

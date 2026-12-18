@@ -163,3 +163,15 @@ test('white noise regression', () => {
 
   expect(newSumY).toBeCloseTo(0, 1e-6);
 });
+
+test('formats a polynomial with zero leading coefficients', () => {
+  const linear = new PolynomialRegression([-1, 0, 1], [-1, 0, 1], 2);
+
+  expect(linear.toString(1)).toBe('f(x) = 1 * x');
+  expect(linear.toLaTeX(1)).toBe('f(x) = 1x');
+
+  const zero = new PolynomialRegression([-1, 0, 1], [0, 0, 0], 2);
+
+  expect(zero.toString(1)).toBe('f(x) = 0');
+  expect(zero.toLaTeX(1)).toBe('f(x) = 0');
+});
